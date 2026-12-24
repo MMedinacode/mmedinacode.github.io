@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscador de ubicaciones · demo</title>
+<meta name="description" content="Demo de un buscador de ubicaciones de bodega. Todos los productos, códigos y ubicaciones son inventados.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header>
+  <div><h1>Buscador de ubicaciones</h1><p>Bodega de ejemplo · datos inventados · <span id="total"></span></p></div>
+  <a href="../../">Volver al portafolio</a>
+</header>
+<main>
+  <section class="tarjeta">
+    <label for="buscar">Código o descripción</label>
+    <input type="search" id="buscar" placeholder="Ej: taladro, o 100014" autocomplete="off">
+    <div class="botones">
+      <button type="button" id="dictar">Dictar</button>
+      <button type="button" id="escanear">Escanear</button>
+      <button type="button" id="foto">Foto de una guía</button>
+    </div>
+    <input type="file" id="archivo" accept="image/*" capture="environment" aria-label="Foto de una guía" hidden>
+    <p>Prueba con: <button type="button" class="link" data-probar="taladro">taladro</button>,
+      <button type="button" class="link" data-probar="1000">1000</button> o
+      <button type="button" class="link" id="ejemplo">una guía con 6 productos</button>.</p>
+    <video id="video" playsinline muted hidden></video>
+    <p id="estado" role="status"></p>
+  </section>
+  <div id="resultados" aria-live="polite"></div>
+</main>
+<script src="buscador.js"></script>
+</body>
+</html>

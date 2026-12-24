@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matías Medina · Sistemas web y soporte TI en Santiago</title>
+<meta name="description" content="Portafolio de Matías Medina, estudiante de Ingeniería Civil en Computación e Informática. Reservas para barberías, caja para almacenes, webs para cafeterías y un buscador de bodega.">
+<meta name="theme-color" content="#dedad3">
+<link rel="canonical" href="https://mmedinacode.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="Matías Medina · Sistemas web y soporte TI">
+<meta property="og:description" content="Cuatro proyectos que se pueden probar en línea: barberías, almacenes, cafeterías y bodega.">
+<meta property="og:url" content="https://mmedinacode.github.io/">
+<meta property="og:image" content="https://mmedinacode.github.io/img/compartir.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <div class="ancho">
+    <a class="nombre" href="#contenido">Matías Medina</a>
+    <nav aria-label="Principal">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <section class="inicio ancho">
+    <div class="texto">
+      <h1>Soy Matías Medina y hago sistemas web para negocios de barrio</h1>
+      <p class="bajada">Estudio Ingeniería Civil en Computación e Informática en la Universidad Mayor, en Santiago. Busco trabajo en soporte TI o desarrollo junior, también part time.</p>
+      <div class="acciones">
+        <a class="boton" href="#proyectos">Ver los proyectos</a>
+        <a class="boton claro" href="#contacto">Escribirme</a>
+      </div>
+    </div>
+    <div class="vista">
+      <img class="ventana" src="img/caja-vender.webp" width="1600" height="1000" alt="Pantalla de venta de la Caja Minimarket con cuatro productos y un total de $4.500" fetchpriority="high">
+      <img class="celular" src="img/reservabarber-hora.webp" width="640" height="1280" alt="ReservaBarber en el celular: elegir día y hora con un barbero">
+    </div>
+  </section>
+
+  <div id="proyectos">
+
+  <section class="proyecto oscuro" aria-labelledby="t-barber">
+    <div class="ancho">
+      <div class="cabeza">
+        <h2 id="t-barber">ReservaBarber, reservas online para barberías</h2>
+        <p>El cliente pide su hora desde el celular y el dueño ve todo en un panel. Es mi proyecto más grande: lo armé desde la base de datos hasta el servidor donde corre.</p>
+      </div>
+      <div class="pantallas tres">
+        <img src="img/reservabarber-agenda.webp" width="1400" height="1146" loading="lazy" alt="Agenda del dueño con las citas del sábado y los espacios libres de cada barbero">
+        <img src="img/reservabarber-servicio.webp" width="640" height="1280" loading="lazy" alt="Primer paso de la reserva en el celular: elegir el servicio y ver su precio">
+        <img src="img/reservabarber-metricas.webp" width="1400" height="1146" loading="lazy" alt="Métricas del mes: reservas completadas, canceladas e ingreso estimado">
+      </div>
+      <div class="detalle">
+        <div>
+          <h3>El problema</h3>
+          <p>Muchas barberías agendan por WhatsApp. El barbero contesta mensajes mientras corta el pelo, se le cruzan las horas y nadie le avisa al cliente que tiene cita.</p>
+        </div>
+        <div>
+          <h3>Lo que hice</h3>
+          <ul>
+            <li>La reserva en cuatro pasos y el panel con agenda, horarios, servicios y métricas.</li>
+            <li>Un solo sistema para varias barberías, cada una con sus datos separados.</li>
+            <li>Una regla en la base de datos que impide dos citas a la misma hora con el mismo barbero.</li>
+            <li>Correos de confirmación y dos recordatorios antes de la cita.</li>
+            <li>La publicación en AWS, con respaldo diario y 381 pruebas automáticas.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Tecnologías</h3>
+          <p>React, Vite, Tailwind, Node.js, Express, PostgreSQL, Redis con BullMQ, Nginx y AWS (EC2, S3 y CloudFront).</p>
+          <h3>Estado</h3>
+          <p>En línea con una barbería de prueba. El código es privado y lo puedo mostrar en una entrevista.</p>
+        </div>
+      </div>
+      <a class="boton" href="https://central.reservabarber.com" target="_blank" rel="noopener">Probar la reserva<span class="oculto"> (se abre en otra pestaña)</span></a>
+      <p class="nota">Si confirmas una hora, queda guardada en la barbería de prueba y te llega el correo de confirmación.</p>
+    </div>
+  </section>
+
+  <section class="proyecto" aria-labelledby="t-caja">
+    <div class="ancho lado">
+      <div>
+        <h2 id="t-caja">Caja Minimarket, ventas e inventario para almacenes</h2>
+        <p class="intro">Muchos almacenes anotan en un cuaderno. Al final del día cuesta saber cuánto se ganó y qué producto se está acabando.</p>
+        <h3>Lo que hice</h3>
+        <ul>
+          <li>Venta con pistola lectora, con la cámara del celular o buscando el producto.</li>
+          <li>Aviso de lo que se está acabando, gastos del día y cuadre del cajón.</li>
+          <li>Funciona sin internet. Con una cuenta, sube los cambios cuando vuelve la conexión.</li>
+          <li>Letras y botones grandes, porque la pensé para dueños de 50 años o más.</li>
+        </ul>
+        <h3>Tecnologías</h3>
+        <p>TypeScript, React, Vite, Tailwind y Supabase. Se instala como app y tiene 119 pruebas con Vitest, además de pruebas de uso con Playwright.</p>
+        <div class="acciones">
+          <a class="boton" href="https://mmedinacode.github.io/Minimarket-POS/" target="_blank" rel="noopener">Probar la caja<span class="oculto"> (se abre en otra pestaña)</span></a>
+          <a class="enlace" href="https://github.com/MMedinacode/Minimarket-POS" target="_blank" rel="noopener">Ver el código<span class="oculto"> de la caja (se abre en otra pestaña)</span></a>
+        </div>
+        <p class="nota">Pide crear una clave cualquiera. Después elige «probar con ejemplos».</p>
+      </div>
+      <img src="img/caja-inicio.webp" width="1600" height="1000" loading="lazy" alt="Inicio de la caja: vendiste hoy, ganaste hoy y siete productos que se están acabando">
+    </div>
+  </section>
+
+  <section class="proyecto" aria-labelledby="t-cafe">
+    <div class="ancho lado">
+      <div>
+        <h2 id="t-cafe">Páginas web para cafeterías</h2>
+        <p class="intro">Hay cafeterías que solo tienen Instagram. Quien las busca no encuentra la carta, los precios ni el horario en un solo lugar.</p>
+        <h3>Lo que hice</h3>
+        <ul>
+          <li>Una página completa: carta, historia, reseñas, mapa y botón de WhatsApp.</li>
+          <li>Un aviso que dice si el local está abierto o cerrado en ese momento.</li>
+          <li>Un panel para que el dueño cambie precios, fotos y horario sin pedirme ayuda.</li>
+        </ul>
+        <h3>Tecnologías</h3>
+        <p>HTML, CSS y JavaScript sin librerías. El panel corre en Cloudflare Workers con una base de datos D1.</p>
+        <div class="acciones">
+          <a class="boton" href="https://mmedinacode.github.io/Cafe-Demo-Web/" target="_blank" rel="noopener">Ver la muestra<span class="oculto"> de cafetería (se abre en otra pestaña)</span></a>
+          <a class="enlace" href="https://github.com/MMedinacode/Cafe-Demo-Web" target="_blank" rel="noopener">Ver el código<span class="oculto"> de la muestra (se abre en otra pestaña)</span></a>
+        </div>
+        <p class="nota">El Café de Ejemplo no existe. Lo inventé para mostrar cómo queda una página.</p>
+      </div>
+      <img src="img/cafe.webp" width="1600" height="1000" loading="lazy" alt="Portada de la muestra Café de Ejemplo, con la carta y el horario a la vista">
+    </div>
+  </section>
+
+  <section class="proyecto" aria-labelledby="t-bodega">
+    <div class="ancho lado">
+      <div>
+        <h2 id="t-bodega">Buscador de ubicaciones para bodegas</h2>
+        <p class="intro">Trabajando en bodega vi cuánto tiempo se pierde buscando dónde va cada producto. Esta demo responde eso desde el celular.</p>
+        <h3>Lo que hice</h3>
+        <ul>
+          <li>Búsqueda por código o descripción entre 100.000 productos inventados.</li>
+          <li>Lectura de una guía desde una foto, sin subir la imagen a ningún servidor.</li>
+          <li>Una lista ordenada por ubicación, para recorrer la bodega una sola vez.</li>
+          <li>Búsqueda por voz y con código de barras, en los navegadores que lo permiten.</li>
+        </ul>
+        <h3>Tecnologías</h3>
+        <p>HTML, CSS y JavaScript. Tesseract.js lee el texto de la foto.</p>
+        <div class="acciones">
+          <a class="boton" href="demos/buscador/">Probar el buscador</a>
+        </div>
+      </div>
+      <div class="pantallas dos">
+        <img src="img/buscador-ficha.webp" width="640" height="1280" loading="lazy" alt="Ficha de un producto con su ubicación D-29-3 en grande">
+        <img src="img/buscador-ruta.webp" width="640" height="1280" loading="lazy" alt="Ruta de una guía con seis productos ordenados por ubicación">
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <section class="sobre" id="sobre-mi" aria-labelledby="t-sobre">
+    <div class="ancho">
+      <h2 id="t-sobre">Sobre mí</h2>
+      <div class="detalle">
+        <div>
+          <h3>Estudios</h3>
+          <p>Ingeniería Civil en Computación e Informática, Universidad Mayor. En marzo de 2027 empiezo el quinto semestre.</p>
+          <h3>Experiencia</h3>
+          <p>Trabajé un año atendiendo público en un local de comida: caja, aperturas y capacitación de personal nuevo. Después estuve en una bodega, preparando pedidos con radiofrecuencia.</p>
+        </div>
+        <div>
+          <h3>Lo que uso en mis proyectos</h3>
+          <ul>
+            <li>JavaScript, TypeScript, HTML y CSS</li>
+            <li>React y Node.js con Express</li>
+            <li>PostgreSQL, SQL y Supabase</li>
+            <li>AWS, Cloudflare y GitHub Pages</li>
+            <li>Git y pruebas automáticas</li>
+            <li>Python, a nivel básico</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Cómo trabajo</h3>
+          <p>Programo con apoyo de inteligencia artificial (Claude). Yo decido qué se hace, reviso los cambios y los pruebo antes de publicar.</p>
+          <p>De atender público me quedó explicar las cosas en simple. Me sirve igual para ayudar a un usuario que para hablar con el dueño de un negocio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="contacto oscuro" id="contacto">
+  <div class="ancho">
+    <h2>Escríbeme por trabajo o por una página para tu negocio</h2>
+    <p>Vivo en Santiago. Si me contactas por un trabajo, te mando mi CV por correo.</p>
+    <a class="correo" href="mailto:matias.medinam26@gmail.com">matias.medinam26@gmail.com</a>
+    <div class="acciones">
+      <button class="boton" type="button" id="copiar">Copiar el correo</button>
+      <a class="enlace" href="https://github.com/MMedinacode" target="_blank" rel="noopener">Ver mi GitHub<span class="oculto"> (se abre en otra pestaña)</span></a>
+    </div>
+    <p id="copiado" role="status"></p>
+    <p class="nota">Las capturas usan datos de prueba: ningún nombre, venta o reserva es de una persona real.</p>
+  </div>
+</footer>
+<script src="portafolio.js"></script>
+</body>
+</html>
