@@ -12,7 +12,12 @@
 <meta property="og:title" content="Matías Medina · Sistemas web y soporte TI">
 <meta property="og:description" content="Proyectos que se pueden probar en línea, para barberías, almacenes, cafeterías y bodegas.">
 <meta property="og:url" content="https://mmedinacode.github.io/">
+<meta property="og:site_name" content="Portafolio de Matías Medina">
 <meta property="og:image" content="https://mmedinacode.github.io/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Matías Medina, sistemas web para negocios de barrio, con capturas de ReservaBarber y Caja Minimarket">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,8 +50,8 @@
       </div>
     </div>
     <div class="vista">
-      <img class="ventana" src="img/caja-vender.webp" width="1600" height="1000" alt="Pantalla de venta de la Caja Minimarket con cuatro productos y un total de $4.500" fetchpriority="high">
-      <img class="celular" src="img/reservabarber-hora.webp" width="640" height="1280" alt="ReservaBarber en el celular: elegir día y hora con un barbero">
+      <img class="ventana" src="img/caja-vender.webp" srcset="img/caja-vender-1000.webp 1000w, img/caja-vender.webp 1600w" sizes="(max-width: 60em) calc(100vw - 88px), 620px" width="1600" height="1000" alt="Pantalla de venta de la Caja Minimarket con cuatro productos y un total de $4.500" fetchpriority="high">
+      <img class="celular" src="img/reservabarber-hora.webp" srcset="img/reservabarber-hora-400.webp 400w, img/reservabarber-hora.webp 640w" sizes="(max-width: 60em) 27vw, 190px" width="640" height="1280" alt="ReservaBarber en el celular: elegir día y hora con un barbero">
     </div>
   </section>
 
@@ -59,9 +64,9 @@
         <p>El cliente pide su hora desde el celular y el dueño ve todo en un panel. Es mi proyecto más grande: lo armé desde la base de datos hasta el servidor donde corre.</p>
       </div>
       <div class="pantallas tres">
-        <img src="img/reservabarber-agenda.webp" width="1400" height="1146" loading="lazy" alt="Agenda del dueño con las citas del sábado y los espacios libres de cada barbero">
+        <img src="img/reservabarber-agenda.webp" srcset="img/reservabarber-agenda-1000.webp 1000w, img/reservabarber-agenda.webp 1400w" sizes="(max-width: 40em) calc(100vw - 48px), 500px" width="1400" height="1146" loading="lazy" alt="Agenda del dueño con las citas del sábado y los espacios libres de cada barbero">
         <img src="img/reservabarber-servicio.webp" width="640" height="1280" loading="lazy" alt="Primer paso de la reserva en el celular: elegir el servicio y ver su precio">
-        <img src="img/reservabarber-metricas.webp" width="1400" height="1146" loading="lazy" alt="Métricas del mes: reservas completadas, canceladas e ingreso estimado">
+        <img src="img/reservabarber-metricas.webp" srcset="img/reservabarber-metricas-1000.webp 1000w, img/reservabarber-metricas.webp 1400w" sizes="(max-width: 40em) calc(100vw - 48px), 500px" width="1400" height="1146" loading="lazy" alt="Métricas del mes: reservas completadas, canceladas e ingreso estimado">
       </div>
       <div class="detalle">
         <div>
@@ -75,7 +80,7 @@
             <li>Un solo sistema para varias barberías, cada una con sus datos separados.</li>
             <li>Una regla en la base de datos que impide dos citas a la misma hora con el mismo barbero.</li>
             <li>Correos de confirmación y dos recordatorios antes de la cita.</li>
-            <li>La publicación en AWS, con respaldo diario y 381 pruebas automáticas.</li>
+            <li>La publicación en AWS, con respaldo diario y más de 380 pruebas automáticas.</li>
           </ul>
         </div>
         <div>
@@ -103,14 +108,14 @@
           <li>Letras y botones grandes, porque la pensé para dueños de 50 años o más.</li>
         </ul>
         <h3>Tecnologías</h3>
-        <p>TypeScript, React, Vite, Tailwind y Supabase. Se instala como app y tiene 119 pruebas con Vitest, además de pruebas de uso con Playwright.</p>
+        <p>TypeScript, React, Vite, Tailwind y Supabase. Se instala como app y tiene más de 100 pruebas con Vitest, además de pruebas de uso con Playwright.</p>
         <div class="acciones">
           <a class="boton" href="https://mmedinacode.github.io/Minimarket-POS/" target="_blank" rel="noopener">Probar la caja<span class="oculto"> (se abre en otra pestaña)</span></a>
           <a class="enlace" href="https://github.com/MMedinacode/Minimarket-POS" target="_blank" rel="noopener">Ver el código<span class="oculto"> de la caja (se abre en otra pestaña)</span></a>
         </div>
-        <p class="nota">Pide crear una clave cualquiera. Después elige «probar con ejemplos».</p>
+        <p class="nota">La primera vez pide crear una clave. Después elige «Probar primero con ejemplos».</p>
       </div>
-      <img src="img/caja-inicio.webp" width="1600" height="1000" loading="lazy" alt="Inicio de la caja: vendiste hoy, ganaste hoy y siete productos que se están acabando">
+      <img src="img/caja-inicio.webp" srcset="img/caja-inicio-1000.webp 1000w, img/caja-inicio.webp 1600w" sizes="(max-width: 60em) calc(100vw - 48px), 690px" width="1600" height="1000" loading="lazy" alt="Inicio de la caja: vendiste hoy, ganaste hoy y siete productos que se están acabando">
     </div>
   </section>
 
@@ -133,7 +138,7 @@
         </div>
         <p class="nota">El Café de Ejemplo no existe. Lo inventé para mostrar cómo queda una página.</p>
       </div>
-      <img src="img/cafe.webp" width="1600" height="1000" loading="lazy" alt="Portada de la muestra Café de Ejemplo, con la carta y el horario a la vista">
+      <img src="img/cafe.webp" srcset="img/cafe-1000.webp 1000w, img/cafe.webp 1600w" sizes="(max-width: 60em) calc(100vw - 48px), 690px" width="1600" height="1000" loading="lazy" alt="Portada de la muestra Café de Ejemplo, con la carta y el horario a la vista">
     </div>
   </section>
 
