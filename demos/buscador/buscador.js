@@ -60,13 +60,13 @@ function mostrar(texto) {
     const ps = codigos.filter(c => productos.has(c)).map(c => productos.get(c))
       .sort((a, b) => a.lugares[0].donde.localeCompare(b.lugares[0].donde))
     $('resultados').innerHTML = lista(`Ruta de la guía: ${ps.length} productos`, ps)
-    $('cuantos').textContent = `Ruta con ${ps.length} productos, en orden de ubicación`
+    $('cuantos').textContent = `Ruta con ${ps.length} productos, en orden de ubicación.`
     const faltan = codigos.filter(c => !productos.has(c))
     if (faltan.length) aviso('No están en la bodega: ' + faltan.join(', '))
     return
   }
   const ps = productos.has(q) ? [productos.get(q)] : buscar(q)
-  $('cuantos').textContent = ps.length === 1 ? `${ps[0].nombre}, ir a ${ps[0].lugares[0].donde}` : `${ps.length} resultados`
+  if (ps.length) $('cuantos').textContent = ps.length === 1 ? `${ps[0].nombre}, ir a ${ps[0].lugares[0].donde}` : `${ps.length} resultados`
   if (ps.length === 1) $('resultados').innerHTML = ficha(ps[0])
   else if (ps.length) $('resultados').innerHTML = lista(ps.length === MAXIMO ? `Primeros ${MAXIMO} resultados` : `${ps.length} resultados`, ps)
   else aviso(`No encontré nada con «${q}»`)
@@ -85,22 +85,30 @@ $('dictar').onclick = () => {
     const dicho = e.results[0][0].transcript, numeros = dicho.replace(/[\s.,-]/g, '')
     poner(/^\d+$/.test(numeros) ? numeros : dicho); $('estado').textContent = 'Escuché: ' + dicho
   }
-  oido.onerror = e => { $('estado').textContent = 'No se pudo dictar: ' + e.error }
+  oido.onerror = e => {
+    $('estado').textContent = { 'not-allowed': 'Falta el permiso para usar el micrófono.', 'no-speech': 'No escuché nada. Toca «Dictar» y habla de nuevo.', network: 'Para dictar se necesita internet.' }[e.error] || 'No se pudo dictar. Prueba otra vez.'
+  }
   $('estado').textContent = 'Escuchando…'; oido.start()
 }
 
 // ---------- Escanear código de barras ----------
 // shortcut: usa el lector que trae Chrome en Android; para iPhone hay que sumar una librería.
+function cerrarCamara() {
+  $('video').srcObject?.getTracks().forEach(t => t.stop())
+  $('video').srcObject = null; $('video').hidden = true; $('escanear').textContent = 'Escanear'
+}
 $('escanear').onclick = async () => {
+  if ($('video').srcObject) { cerrarCamara(); $('estado').textContent = ''; return } // segundo toque: cierra la cámara
   if (!('BarcodeDetector' in window)) { $('estado').textContent = 'Este navegador no trae lector de códigos. Prueba con Chrome en Android.'; return }
   const video = $('video'), lector = new BarcodeDetector()
   try { video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }) }
-  catch { $('estado').textContent = 'No se pudo abrir la cámara.'; return }
-  video.hidden = false; await video.play(); $('estado').textContent = 'Apunta al código de barras…'
+  catch { $('estado').textContent = 'No se pudo abrir la cámara. Revisa el permiso del navegador.'; return }
+  video.hidden = false; $('escanear').textContent = 'Cerrar cámara'; await video.play(); $('estado').textContent = 'Apunta al código de barras…'
   const mirar = async () => {
+    if (!video.srcObject) return // la persona cerró la cámara
     const [codigo] = await lector.detect(video).catch(() => [])
     if (!codigo) return requestAnimationFrame(mirar)
-    video.srcObject.getTracks().forEach(t => t.stop()); video.hidden = true
+    cerrarCamara()
     poner(codigo.rawValue); $('estado').textContent = 'Leído: ' + codigo.rawValue
   }
   mirar()
@@ -123,7 +131,10 @@ async function leerGuia(imagen) {
 }
 const fallaLectura = () => { $('estado').textContent = 'No se pudo leer la foto. Revisa tu conexión.' }
 $('foto').onclick = () => $('archivo').click()
-$('archivo').onchange = e => { if (e.target.files[0]) leerGuia(e.target.files[0]).catch(fallaLectura) }
+$('archivo').onchange = e => {
+  if (e.target.files[0]) leerGuia(e.target.files[0]).catch(fallaLectura)
+  e.target.value = '' // permite elegir la misma foto otra vez
+}
 $('ejemplo').onclick = () => leerGuia('guia-ejemplo.png').catch(fallaLectura)
 
 // ---------- Autoprueba: abrir con ?prueba y mirar la consola ----------
