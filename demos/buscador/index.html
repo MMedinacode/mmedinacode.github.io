@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buscador de ubicaciones · demo</title>
 <meta name="description" content="Demo de un buscador de ubicaciones de bodega. Todos los productos, códigos y ubicaciones son inventados.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://mmedinacode.github.io/demos/buscador/">
+<meta property="og:title" content="Buscador de ubicaciones de bodega · demo">
+<meta property="og:description" content="Escribe un código o lee una guía desde una foto y te dice a qué pasillo ir. Datos inventados.">
+<meta property="og:image" content="https://mmedinacode.github.io/img/compartir.jpg">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="estilos.css">
 </head>
@@ -16,7 +21,7 @@
 <main>
   <section class="tarjeta">
     <label for="buscar">Código o descripción</label>
-    <input type="search" id="buscar" placeholder="Ej: taladro, o 100014" autocomplete="off">
+    <input type="search" id="buscar" placeholder="Ej: taladro, o 100014" autocomplete="off" spellcheck="false" enterkeyhint="search">
     <div class="botones">
       <button type="button" id="dictar">Dictar</button>
       <button type="button" id="escanear">Escanear</button>
@@ -29,7 +34,8 @@
     <video id="video" playsinline muted hidden></video>
     <p id="estado" role="status"></p>
   </section>
-  <div id="resultados" aria-live="polite"></div>
+  <p id="cuantos" class="oculto" role="status"></p>
+  <div id="resultados"></div>
 </main>
 <script src="buscador.js"></script>
 </body>

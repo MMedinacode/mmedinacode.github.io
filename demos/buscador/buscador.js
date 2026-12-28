@@ -7,9 +7,11 @@ let semilla = 7
 const azar = n => { semilla = (semilla * 48271) % 2147483647; return semilla % n }
 const elige = lista => lista[azar(lista.length)]
 const dos = n => String(n).padStart(2, '0')
+const limpiar = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') // sin tildes ni mayúsculas
 
 const COSAS = ['Taladro', 'Martillo', 'Cinta métrica', 'Caja de tornillos', 'Brocha', 'Rodillo', 'Guantes de trabajo', 'Linterna',
   'Alargador', 'Candado', 'Llave ajustable', 'Destornillador', 'Pintura al agua', 'Escalera', 'Serrucho', 'Nivel de burbuja']
+const LIMPIAS = COSAS.map(limpiar)
 const DETALLES = ['azul', 'rojo', 'negro', 'chico', 'mediano', 'grande', 'liviano', 'reforzado', 'pack 2', 'pack 6']
 
 // Ubicación = pasillo - columna - nivel
@@ -20,21 +22,21 @@ for (let i = 1; i <= 100000; i++) {
   const lugares = [{ tipo: 'Estante', donde: ubicacion(['A', 'B', 'C', 'D']), hay: 1 + azar(40) }]
   if (azar(10) < 6) lugares.push({ tipo: 'Reserva', donde: ubicacion(['R', 'S']), hay: 50 + azar(400) })
   if (azar(10) < 3) lugares.push({ tipo: 'Mesón', donde: `Mesón ${1 + azar(4)}`, hay: 1 + azar(5) })
-  productos.set(codigo, { codigo, nombre: `${COSAS[(i * 5) % COSAS.length]} ${elige(DETALLES)} ${elige(DETALLES)}`, lugares })
+  // "limpio" es el nombre sin tildes ni mayúsculas: se calcula una vez aquí y no en cada búsqueda
+  const n = (i * 5) % COSAS.length, detalle = ` ${elige(DETALLES)} ${elige(DETALLES)}`
+  productos.set(codigo, { codigo, nombre: COSAS[n] + detalle, limpio: LIMPIAS[n] + detalle, lugares })
 }
 $('total').textContent = productos.size.toLocaleString('es-CL') + ' productos'
 
 // ---------- Búsqueda ----------
-const limpiar = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') // sin tildes ni mayúsculas
 const sacarCodigos = t => [...new Set(t.match(/(?<!\d)\d{6}(?!\d)/g) || [])]
 const MAXIMO = 15
 
 function buscar(texto) {
   const palabras = limpiar(texto).split(/\s+/).filter(Boolean), salen = []
-  for (const p of productos.values()) {
-    const dato = p.codigo + ' ' + limpiar(p.nombre)
-    if (palabras.every(w => /^\d+$/.test(w) ? p.codigo.startsWith(w) : dato.includes(w)) && salen.push(p) >= MAXIMO) break
-  }
+  // un número busca al comienzo del código; "pack 6" también tiene que encontrar el 6 en el nombre
+  const calza = (p, w) => p.limpio.includes(w) || p.codigo.startsWith(w)
+  for (const p of productos.values()) if (palabras.every(w => calza(p, w)) && salen.push(p) >= MAXIMO) break
   return salen
 }
 
@@ -46,23 +48,25 @@ const lista = (titulo, ps) => `<section class="tarjeta"><h2>${titulo}</h2>${ps.m
 // textContent al escribir lo que tecleó la persona: así nadie puede meter HTML en la página
 function aviso(texto) {
   const p = document.createElement('p'); p.className = 'tarjeta error'; p.textContent = texto
-  $('resultados').append(p)
+  $('resultados').append(p); $('cuantos').textContent += ' ' + texto
 }
 
 function mostrar(texto) {
   const q = texto.trim(), codigos = sacarCodigos(q)
-  $('resultados').innerHTML = ''
+  $('resultados').innerHTML = ''; $('cuantos').textContent = ''
   if (q.length < 3) return
   if (codigos.length > 1) {
     // Varios códigos = una guía: se ordena por ubicación para recorrer la bodega una sola vez
     const ps = codigos.filter(c => productos.has(c)).map(c => productos.get(c))
       .sort((a, b) => a.lugares[0].donde.localeCompare(b.lugares[0].donde))
     $('resultados').innerHTML = lista(`Ruta de la guía: ${ps.length} productos`, ps)
+    $('cuantos').textContent = `Ruta con ${ps.length} productos, en orden de ubicación`
     const faltan = codigos.filter(c => !productos.has(c))
     if (faltan.length) aviso('No están en la bodega: ' + faltan.join(', '))
     return
   }
   const ps = productos.has(q) ? [productos.get(q)] : buscar(q)
+  $('cuantos').textContent = ps.length === 1 ? `${ps[0].nombre}, ir a ${ps[0].lugares[0].donde}` : `${ps.length} resultados`
   if (ps.length === 1) $('resultados').innerHTML = ficha(ps[0])
   else if (ps.length) $('resultados').innerHTML = lista(ps.length === MAXIMO ? `Primeros ${MAXIMO} resultados` : `${ps.length} resultados`, ps)
   else aviso(`No encontré nada con «${q}»`)
@@ -128,5 +132,6 @@ if (location.search.includes('prueba')) {
   console.assert(sacarCodigos('100014 x2, guía 5025248, 100230').join() === '100014,100230', 'sacarCodigos falla')
   console.assert(buscar('1000').every(p => p.codigo.startsWith('1000')), 'búsqueda por código falla')
   console.assert(buscar('cinta metrica').length === MAXIMO, 'búsqueda sin tildes falla')
+  console.assert(buscar('cinta pack 6').every(p => p.nombre.includes('pack 6')), 'búsqueda de números en el nombre falla')
   console.log('autoprueba lista')
 }
